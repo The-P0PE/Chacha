@@ -3,7 +3,7 @@ import { useSeasons, useSeason, useTeams, useTrends } from "@/hooks/use-epl";
 import { StandingsTable } from "@/components/standings-table";
 import { TrendsChart } from "@/components/trends-chart";
 import { StatCard } from "@/components/ui/card-stats";
-import { Trophy, TrendingUp, Users, Calendar, ChevronDown, Check } from "lucide-react";
+import { Trophy, TrendingUp, Users, Calendar, ChevronDown, Check, Target } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Dashboard() {
@@ -67,27 +67,36 @@ export default function Dashboard() {
               </p>
             </div>
             
-            <div className="flex gap-2 bg-white/5 p-1 rounded-xl backdrop-blur-sm border border-white/10">
-              <button
-                onClick={() => setActiveTab("standings")}
-                className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                  activeTab === "standings" 
-                    ? "bg-primary text-white shadow-lg shadow-primary/25" 
-                    : "text-muted-foreground hover:text-white hover:bg-white/5"
-                }`}
+            <div className="flex items-center gap-3">
+              <a
+                href="/predictions"
+                className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-sm transition-colors"
               >
-                Standings
-              </button>
-              <button
-                onClick={() => setActiveTab("trends")}
-                className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
-                  activeTab === "trends" 
-                    ? "bg-primary text-white shadow-lg shadow-primary/25" 
-                    : "text-muted-foreground hover:text-white hover:bg-white/5"
-                }`}
-              >
-                Team Trends
-              </button>
+                <Target className="w-4 h-4" />
+                Predictions
+              </a>
+              <div className="flex gap-2 bg-white/5 p-1 rounded-xl backdrop-blur-sm border border-white/10">
+                <button
+                  onClick={() => setActiveTab("standings")}
+                  className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                    activeTab === "standings"
+                      ? "bg-primary text-white shadow-lg shadow-primary/25"
+                      : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  Standings
+                </button>
+                <button
+                  onClick={() => setActiveTab("trends")}
+                  className={`px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${
+                    activeTab === "trends"
+                      ? "bg-primary text-white shadow-lg shadow-primary/25"
+                      : "text-muted-foreground hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  Team Trends
+                </button>
+              </div>
             </div>
           </div>
         </div>
