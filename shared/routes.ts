@@ -61,7 +61,46 @@ export const api = {
         })),
       },
     }
-  }
+  },
+  // === PREDICTIONS ENGINE ===
+  predictions: {
+    teams: {
+      method: 'GET' as const,
+      path: '/api/predictions/teams',
+    },
+    fixture: {
+      method: 'GET' as const,
+      path: '/api/predictions/fixture',
+      // Query params: homeTeam, awayTeam
+    },
+    nearCertainties: {
+      method: 'GET' as const,
+      path: '/api/predictions/near-certainties',
+      // Query params: minConfidence (default 90)
+    },
+    accumulators: {
+      method: 'GET' as const,
+      path: '/api/predictions/accumulators',
+      // Query params: minConfidence, minFolds, maxFolds
+    },
+    fixtureAccumulators: {
+      method: 'POST' as const,
+      path: '/api/predictions/fixture-accumulators',
+      // Body: { fixtures: [{homeTeam, awayTeam}], minFolds, maxFolds }
+    },
+    teamProfile: {
+      method: 'GET' as const,
+      path: '/api/predictions/team-profile/:team',
+    },
+    backtest: {
+      method: 'GET' as const,
+      path: '/api/predictions/backtest',
+    },
+    syncData: {
+      method: 'POST' as const,
+      path: '/api/predictions/sync',
+    },
+  },
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {

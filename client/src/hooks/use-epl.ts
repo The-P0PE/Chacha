@@ -9,7 +9,7 @@ type TrendData = z.infer<typeof api.trends.get.responses[200]>;
 
 // Type for the detailed season view which includes standings
 // Note: We need to reconstruct this type because it's an intersection in the route definition
-type SeasonDetail = z.infer<typeof api.seasons.get.responses[200]>;
+export type SeasonDetail = z.infer<typeof api.seasons.get.responses[200]>;
 
 export function useSeasons() {
   return useQuery({
